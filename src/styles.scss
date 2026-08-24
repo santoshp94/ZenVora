@@ -1,0 +1,150 @@
+@use '@angular/material' as mat;
+
+:root {
+  --primary-colour: #1976d2;
+  --sidenav-width: 240px;
+}
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #f5f5f5;
+}
+
+// Layout
+.sidenav-container { height: 100vh; }
+
+.sidenav {
+  width: var(--sidenav-width);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+}
+
+.sidenav-header {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.sidenav-logo { height: 36px; width: auto; }
+.sidenav-title { font-size: 16px; font-weight: 600; color: var(--primary-colour); }
+
+.sidenav-footer {
+  margin-top: auto;
+  padding: 12px 16px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-name { font-weight: 500; font-size: 14px; flex: 1; }
+.user-role { font-size: 12px; color: #757575; }
+
+.active-link { background: rgba(25, 118, 210, 0.08) !important; color: var(--primary-colour) !important; }
+
+.main-content { padding: 24px; overflow-y: auto; }
+
+// Plan expiry banner
+.plan-expiry-banner {
+  background: #fff3e0;
+  border: 1px solid #ffb74d;
+  border-radius: 4px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  a { color: var(--primary-colour); font-weight: 500; }
+}
+
+// Page header
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  h2 { font-size: 22px; font-weight: 600; }
+}
+
+// Auth pages
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 16px 24px;
+}
+
+.org-logo { height: 48px; width: auto; margin-bottom: 8px; }
+
+.full-width { width: 100%; margin-bottom: 12px; }
+
+.forgot-link { display: block; text-align: right; font-size: 13px; margin-bottom: 16px; color: var(--primary-colour); }
+.signup-link { text-align: center; margin-top: 16px; font-size: 13px; }
+.otp-hint, .context-hint { font-size: 14px; color: #616161; margin-bottom: 16px; }
+
+.error-banner {
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #c62828;
+}
+
+// Context selection
+.context-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  &:hover { background: rgba(25, 118, 210, 0.06); }
+}
+.context-name { font-weight: 500; }
+.context-role { font-size: 12px; color: #757575; }
+
+// Summary grid
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.summary-card {
+  padding: 20px;
+  text-align: center;
+  mat-icon { font-size: 32px; height: 32px; width: 32px; }
+  .summary-value { font-size: 28px; font-weight: 700; margin: 8px 0 4px; }
+  .summary-label { font-size: 13px; color: #757575; }
+}
+
+// Tables
+table.mat-mdc-table { background: #fff; width: 100%; }
