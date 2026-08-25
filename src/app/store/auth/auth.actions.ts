@@ -1,9 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { AuthTokens, LoginContext, UserContext } from '../../core/models/app.models';
 
-export const loadGuestToken = createAction('[Auth] Load Guest Token');
-export const loadGuestTokenSuccess = createAction('[Auth] Load Guest Token Success', props<{ token: string }>());
-
 export const login = createAction('[Auth] Login', props<{ email: string; password: string }>());
 export const loginMultiContext = createAction('[Auth] Login Multi Context', props<{ contexts: LoginContext[] }>());
 export const loginOtpRequired = createAction('[Auth] Login OTP Required');

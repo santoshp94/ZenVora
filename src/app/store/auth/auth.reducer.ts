@@ -7,8 +7,6 @@ export const authReducer = createReducer(
 
   on(AuthActions.login, state => ({ ...state, loading: true, error: null })),
 
-  on(AuthActions.loadGuestTokenSuccess, (state, { token }) => ({ ...state, guestToken: token })),
-
   on(AuthActions.loginMultiContext, (state, { contexts }) => ({
     ...state, loading: false, contexts,
   })),

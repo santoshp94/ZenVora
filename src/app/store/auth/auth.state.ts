@@ -5,7 +5,6 @@ export interface AuthState {
   user: UserContext | null;
   planExpiryWarning: boolean;
   contexts: LoginContext[];
-  guestToken: string | null;
   loading: boolean;
   error: string | null;
 }
@@ -15,7 +14,6 @@ export const initialAuthState: AuthState = {
   user: null,
   planExpiryWarning: false,
   contexts: [],
-  guestToken: null,
   loading: false,
   error: null,
 };

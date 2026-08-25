@@ -15,18 +15,6 @@ export class AuthEffects {
     private router: Router,
   ) {}
 
-  loadGuestToken$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(AuthActions.loadGuestToken),
-      switchMap(() =>
-        this.authService.getGuestToken().pipe(
-          map(token => AuthActions.loadGuestTokenSuccess({ token })),
-          catchError(() => of(AuthActions.loginFailure({ error: 'Failed to load guest token' }))),
-        )
-      ),
-    )
-  );
-
   login$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.login),
