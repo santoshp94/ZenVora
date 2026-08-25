@@ -40,10 +40,10 @@ export class ExpenditureBreakdownChartComponent implements OnChanges {
       this.chartConfig = {
         type: 'doughnut',
         data: {
-          labels: data.map(d => d.category),
+          labels: data.map(d => d.typeName),
           datasets: [
             {
-              data: data.map(d => d.amount),
+              data: data.map(d => d.totalAmount),
               backgroundColor: data.map((_, i) => this.colors[i % this.colors.length]),
             },
           ],

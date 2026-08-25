@@ -13,8 +13,8 @@ export const authReducer = createReducer(
     ...state, loading: false, contexts,
   })),
 
-  on(AuthActions.loginSuccess, (state, { tokens, planExpiryWarning }) => ({
-    ...state, loading: false, tokens, planExpiryWarning, contexts: [], error: null,
+  on(AuthActions.loginSuccess, (state, { tokens, user, planExpiryWarning }) => ({
+    ...state, loading: false, tokens, user, planExpiryWarning, contexts: [], error: null,
   })),
 
   on(AuthActions.loginFailure, (state, { error }) => ({

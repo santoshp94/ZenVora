@@ -29,17 +29,17 @@ export class SalaryVsOtherChartComponent implements OnChanges {
       this.chartConfig = {
         type: 'bar',
         data: {
-          labels: data.map(d => d.month),
+          labels: data.map(d => d.label),
           datasets: [
             {
               label: 'Salary',
-              data: data.map(d => d.salary),
+              data: data.map(d => d.salaryAmount),
               backgroundColor: 'rgba(171, 71, 188, 0.8)',
               stack: 'expenditure',
             },
             {
               label: 'Other',
-              data: data.map(d => d.other),
+              data: data.map(d => d.otherAmount),
               backgroundColor: 'rgba(255, 112, 67, 0.8)',
               stack: 'expenditure',
             },

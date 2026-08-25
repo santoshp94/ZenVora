@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { AuthService } from '../../core/services/auth.service';
-import { AuthTokens } from '../../core/models/app.models';
+import { AuthTokens, UserContext } from '../../core/models/app.models';
 import * as AuthActions from './auth.actions';
 
 @Injectable()
@@ -51,6 +51,7 @@ export class AuthEffects {
         this.authService.verifyOtp(otp).pipe(
           map(res => AuthActions.loginSuccess({
             tokens: toAuthTokens(res),
+            user: decodeUserContext(res.accessToken),
             planExpiryWarning: res.planExpiryWarning,
           })),
           catchError(err => of(AuthActions.loginFailure({ error: err.error?.message ?? 'OTP verification failed' }))),
@@ -62,10 +63,11 @@ export class AuthEffects {
   selectContext$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.selectContext),
-      switchMap(({ contextId }) =>
-        this.authService.selectContext(contextId).pipe(
+      switchMap(({ applicationId }) =>
+        this.authService.selectContext(applicationId).pipe(
           map(res => AuthActions.loginSuccess({
             tokens: toAuthTokens(res),
+            user: decodeUserContext(res.accessToken),
             planExpiryWarning: res.planExpiryWarning,
           })),
           catchError(err => of(AuthActions.loginFailure({ error: err.error?.message ?? 'Context selection failed' }))),
@@ -105,4 +107,20 @@ export class AuthEffects {
 
 function toAuthTokens(res: { accessToken: string; refreshToken: string; expiresAt: string }): AuthTokens {
   return { accessToken: res.accessToken, refreshToken: res.refreshToken, expiresAt: res.expiresAt };
+}
+
+function decodeUserContext(accessToken: string): UserContext {
+  const payload = JSON.parse(atob(accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+  return {
+    userId: +payload['sub'],
+    programId: +payload['programId'],
+    organisationId: payload['organisationId'] ? +payload['organisationId'] : undefined,
+    organisationName: payload['organisationName'],
+    roleId: +payload['roleId'],
+    roleName: payload['roleName'],
+    firstName: payload['firstName'],
+    lastName: payload['lastName'],
+    userType: payload['userType'],
+    planExpiryWarning: payload['planExpiryWarning'] === 'true' || payload['planExpiryWarning'] === true,
+  };
 }

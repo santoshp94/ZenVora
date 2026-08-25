@@ -61,7 +61,7 @@ export class LoginComponent implements OnInit {
     this.store.dispatch(verifyOtp({ otp: this.otpForm.value.otp }));
   }
 
-  chooseContext(contextId: number): void {
-    this.store.dispatch(selectContext({ contextId }));
+  chooseContext(applicationId: number): void {
+    this.store.dispatch(selectContext({ applicationId }));
   }
 }

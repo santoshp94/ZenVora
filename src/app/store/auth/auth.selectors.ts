@@ -3,7 +3,7 @@ import { AuthState } from './auth.state';
 
 export const selectAuthState = createFeatureSelector<AuthState>('auth');
 
-export const selectUser = createSelector(selectAuthState, s => s.tokens);
+export const selectUser = createSelector(selectAuthState, s => s.user);
 export const selectAccessToken = createSelector(selectAuthState, s => s.tokens?.accessToken ?? null);
 export const selectGuestToken = createSelector(selectAuthState, s => s.guestToken);
 export const selectIsAuthenticated = createSelector(selectAuthState, s => !!s.tokens);

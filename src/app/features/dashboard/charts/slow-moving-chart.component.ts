@@ -29,7 +29,7 @@ export class SlowMovingChartComponent implements OnChanges {
       this.chartConfig = {
         type: 'bar',
         data: {
-          labels: data.map(d => d.itemName),
+          labels: data.map(d => d.productName),
           datasets: [
             {
               label: 'Days Since Last Sale',

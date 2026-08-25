@@ -26,8 +26,8 @@ export class AuthService {
     return this.http.post<AuthResponseDto>(`${this.base}/member/login/verify-otp`, { otp });
   }
 
-  selectContext(contextId: number): Observable<AuthResponseDto> {
-    return this.http.post<AuthResponseDto>(`${this.base}/member/login/select-context`, { contextId });
+  selectContext(applicationId: number): Observable<AuthResponseDto> {
+    return this.http.post<AuthResponseDto>(`${this.base}/member/login/select-context`, { applicationId });
   }
 
   refreshToken(): Observable<AuthTokens> {

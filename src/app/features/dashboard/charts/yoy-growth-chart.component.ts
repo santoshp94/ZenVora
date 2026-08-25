@@ -29,16 +29,16 @@ export class YoyGrowthChartComponent implements OnChanges {
       this.chartConfig = {
         type: 'bar',
         data: {
-          labels: data.map(d => d.month),
+          labels: data.map(d => d.financialYear),
           datasets: [
             {
-              label: 'Current Year',
-              data: data.map(d => d.currentYear),
+              label: 'Total Revenue',
+              data: data.map(d => d.totalRevenue),
               backgroundColor: 'rgba(66, 165, 245, 0.8)',
             },
             {
-              label: 'Previous Year',
-              data: data.map(d => d.previousYear),
+              label: 'Growth %',
+              data: data.map(d => d.growthPercent),
               backgroundColor: 'rgba(171, 71, 188, 0.8)',
             },
           ],

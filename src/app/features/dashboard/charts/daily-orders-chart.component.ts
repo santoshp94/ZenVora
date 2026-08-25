@@ -29,11 +29,11 @@ export class DailyOrdersChartComponent implements OnChanges {
       this.chartConfig = {
         type: 'line',
         data: {
-          labels: data.map(d => d.date),
+          labels: data.map(d => d.label),
           datasets: [
             {
               label: 'Order Count',
-              data: data.map(d => d.orderCount),
+              data: data.map(d => d.totalOrders),
               borderColor: 'rgba(66, 165, 245, 1)',
               backgroundColor: 'rgba(66, 165, 245, 0.15)',
               fill: true,
@@ -42,7 +42,7 @@ export class DailyOrdersChartComponent implements OnChanges {
             },
             {
               label: 'Total Value (₹)',
-              data: data.map(d => d.totalValue),
+              data: data.map(d => d.totalRevenue),
               borderColor: 'rgba(102, 187, 106, 1)',
               backgroundColor: 'rgba(102, 187, 106, 0.15)',
               fill: true,

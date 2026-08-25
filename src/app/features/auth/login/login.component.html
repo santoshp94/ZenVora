@@ -45,7 +45,7 @@
       <!-- Step 3: Context Selection -->
       <div *ngIf="step === 'context'">
         <p class="context-hint">Select the account you want to sign in to:</p>
-        <div *ngFor="let ctx of contexts$ | async" class="context-item" (click)="chooseContext(ctx.contextId)">
+        <div *ngFor="let ctx of contexts$ | async" class="context-item" (click)="chooseContext(ctx.applicationId)">
           <span class="context-name">{{ ctx.organisationName }}</span>
           <span class="context-role">{{ ctx.roleName }}</span>
         </div>

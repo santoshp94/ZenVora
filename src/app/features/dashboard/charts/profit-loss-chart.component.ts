@@ -29,19 +29,19 @@ export class ProfitLossChartComponent implements OnChanges {
       this.chartConfig = {
         type: 'line',
         data: {
-          labels: data.map(d => d.month),
+          labels: data.map(d => d.label),
           datasets: [
             {
-              label: 'Profit',
-              data: data.map(d => d.profit),
+              label: 'Net Profit',
+              data: data.map(d => d.netProfit),
               borderColor: 'rgba(102, 187, 106, 1)',
               backgroundColor: 'rgba(102, 187, 106, 0.15)',
               fill: true,
               tension: 0.4,
             },
             {
-              label: 'Loss',
-              data: data.map(d => d.loss),
+              label: 'Expenditure',
+              data: data.map(d => d.expenditure),
               borderColor: 'rgba(239, 83, 80, 1)',
               backgroundColor: 'rgba(239, 83, 80, 0.15)',
               fill: true,

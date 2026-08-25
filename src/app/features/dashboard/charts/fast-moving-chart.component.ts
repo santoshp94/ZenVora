@@ -62,11 +62,11 @@ export class FastMovingChartComponent implements OnInit, OnChanges {
       this.chartConfig = {
         type: 'bar',
         data: {
-          labels: data.map(d => d.itemName),
+          labels: data.map(d => d.productName),
           datasets: [
             {
               label: 'Qty Sold',
-              data: data.map(d => d.totalQuantitySold),
+              data: data.map(d => d.totalQtySold),
               backgroundColor: 'rgba(38, 198, 218, 0.8)',
             },
           ],
