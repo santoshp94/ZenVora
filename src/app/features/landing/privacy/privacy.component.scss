@@ -1,0 +1,91 @@
+@use '../variables' as *;
+
+.privacy-page { background: $dark; min-height: 100vh; color: $text; }
+
+.privacy-hero {
+  background: linear-gradient(135deg, $dark 0%, $dark-2 60%, $dark-3 100%);
+  padding: 80px 0 60px;
+  .section-subtitle { color: $text-muted; margin-top: 12px; font-size: 14px; }
+}
+
+.privacy-body {
+  background: $dark-2;
+  padding: 80px 0;
+}
+
+.privacy-content {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.privacy-section {
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: $text;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid $card-border;
+  }
+
+  p {
+    font-size: 15px;
+    color: $text-muted;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    a { color: $accent; text-decoration: none; &:hover { text-decoration: underline; } }
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 4px;
+
+    li {
+      font-size: 15px;
+      color: $text-muted;
+      line-height: 1.7;
+      padding-left: 20px;
+      position: relative;
+
+      &::before {
+        content: '→';
+        position: absolute;
+        left: 0;
+        color: $accent;
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+.footer-mini {
+  background: $dark;
+  border-top: 1px solid $card-border;
+  padding: 24px 0;
+}
+
+.footer-mini-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: $text-muted;
+}
+
+.footer-mini-links {
+  display: flex;
+  gap: 24px;
+  a { color: $text-muted; text-decoration: none; &:hover { color: $text; } }
+}
+
+@media (max-width: 600px) {
+  .footer-mini-inner { flex-direction: column; gap: 12px; text-align: center; }
+}

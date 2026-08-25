@@ -9,13 +9,13 @@ import { UserContext, TenantTheme } from '../../../core/models/app.models';
 interface NavItem { label: string; route: string; icon: string; requiredRole?: string; }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Dashboard',    route: '/dashboard',              icon: 'dashboard' },
-  { label: 'Inventory',    route: '/inventory/products',     icon: 'inventory_2' },
-  { label: 'Orders',       route: '/orders',                 icon: 'receipt_long' },
-  { label: 'Expenditure',  route: '/expenditure',            icon: 'payments',      requiredRole: 'Admin' },
-  { label: 'Reports',      route: '/reporting',              icon: 'bar_chart',     requiredRole: 'Manager' },
-  { label: 'Members',      route: '/member/users',           icon: 'group',         requiredRole: 'Admin' },
-  { label: 'Plans',        route: '/member/plans',           icon: 'workspace_premium' },
+  { label: 'Dashboard',    route: '/app/dashboard',              icon: 'dashboard' },
+  { label: 'Inventory',    route: '/app/inventory/products',     icon: 'inventory_2' },
+  { label: 'Orders',       route: '/app/orders',                 icon: 'receipt_long' },
+  { label: 'Expenditure',  route: '/app/expenditure',            icon: 'payments',      requiredRole: 'Admin' },
+  { label: 'Reports',      route: '/app/reporting',              icon: 'bar_chart',     requiredRole: 'Manager' },
+  { label: 'Members',      route: '/app/member/users',           icon: 'group',         requiredRole: 'Admin' },
+  { label: 'Plans',        route: '/app/member/plans',           icon: 'workspace_premium' },
 ];
 
 const ROLE_LEVEL: Record<string, number> = { SuperAdmin: 4, Admin: 3, Manager: 2, Employee: 1 };

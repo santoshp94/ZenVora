@@ -1,0 +1,181 @@
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">📦</span>
+      <span class="logo-text">InventoryMS</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#features">Features</a>
+      <a href="#plans">Plans</a>
+      <a href="#stories">Stories</a>
+      <a routerLink="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a routerLink="/auth/login" class="btn-outline">Login</a>
+      <a routerLink="/auth/signup" class="btn-primary">Sign Up</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="hero-badge">🚀 Now with Smart Dashboard</span>
+      <h1 class="hero-title">Run Your Business<br /><span class="gradient-text">Smarter, Faster.</span></h1>
+      <p class="hero-subtitle">InventoryMS gives you complete control over inventory, orders, expenditure and team management — all in one place.</p>
+      <div class="hero-cta">
+        <a routerLink="/auth/signup" class="btn-primary btn-lg">Start Free Trial</a>
+        <a href="#plans" class="btn-ghost btn-lg">View Plans</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-value">500+</span><span class="stat-label">Businesses</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-value">99.9%</span><span class="stat-label">Uptime</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-value">4.9★</span><span class="stat-label">Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card-stack">
+        <div class="mock-card card-1">
+          <div class="mock-card-header">📊 Monthly Revenue</div>
+          <div class="mock-card-value">₹2,45,800</div>
+          <div class="mock-card-trend positive">▲ 18% vs last month</div>
+        </div>
+        <div class="mock-card card-2">
+          <div class="mock-card-header">📦 Low Stock Alerts</div>
+          <div class="mock-card-value">12 items</div>
+          <div class="mock-card-trend warning">⚠ Reorder needed</div>
+        </div>
+        <div class="mock-card card-3">
+          <div class="mock-card-header">🧾 Orders Today</div>
+          <div class="mock-card-value">34</div>
+          <div class="mock-card-trend positive">▲ 5 new this hour</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Everything your business needs</h2>
+    <p class="section-subtitle">From stock tracking to financial reports — built for Indian SMBs.</p>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let f of features">
+        <div class="feature-icon">{{ f.icon }}</div>
+        <h3 class="feature-title">{{ f.title }}</h3>
+        <p class="feature-desc">{{ f.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER STORIES -->
+<section class="stories" id="stories">
+  <div class="section-inner stories-inner">
+    <div class="stories-left">
+      <div class="section-label">Customer Stories</div>
+      <h2 class="section-title">Trusted by businesses<br />across India</h2>
+      <p class="section-subtitle">Real results from real customers who switched to InventoryMS.</p>
+      <div class="stories-highlights">
+        <div class="highlight"><span class="highlight-value">40%</span><span class="highlight-label">Average stock reduction</span></div>
+        <div class="highlight"><span class="highlight-value">3x</span><span class="highlight-label">Faster order processing</span></div>
+        <div class="highlight"><span class="highlight-value">500+</span><span class="highlight-label">Happy businesses</span></div>
+      </div>
+    </div>
+    <div class="stories-right">
+      <div class="story-card" *ngFor="let s of stories">
+        <p class="story-quote">"{{ s.quote }}"</p>
+        <div class="story-author">
+          <div class="story-avatar">{{ s.avatar }}</div>
+          <div class="story-meta">
+            <span class="story-name">{{ s.name }}</span>
+            <span class="story-role">{{ s.role }}, {{ s.company }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" id="plans">
+  <div class="section-inner">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple, transparent pricing</h2>
+    <p class="section-subtitle">No hidden fees. Cancel anytime.</p>
+    <div class="plans-grid">
+      <div class="plan-card" *ngFor="let p of plans" [class.plan-highlighted]="p.highlighted">
+        <div class="plan-badge" *ngIf="p.highlighted">Most Popular</div>
+        <h3 class="plan-name">{{ p.name }}</h3>
+        <p class="plan-desc">{{ p.description }}</p>
+        <div class="plan-price">
+          <span class="plan-amount">{{ p.price }}</span>
+          <span class="plan-period">{{ p.period }}</span>
+        </div>
+        <ul class="plan-features">
+          <li *ngFor="let f of p.features"><span class="check">✓</span> {{ f }}</li>
+        </ul>
+        <a routerLink="/auth/signup" class="plan-cta" [class.plan-cta-primary]="p.highlighted">{{ p.cta }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-inner faq-inner">
+    <div class="faq-left">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Got questions?<br />We've got answers.</h2>
+      <p class="section-subtitle">Can't find what you're looking for? <a routerLink="/about">Contact us</a>.</p>
+    </div>
+    <div class="faq-right">
+      <div class="faq-item" *ngFor="let f of faqs" (click)="toggleFaq(f)">
+        <div class="faq-question">
+          <span>{{ f.question }}</span>
+          <span class="faq-toggle">{{ f.open ? '−' : '+' }}</span>
+        </div>
+        <div class="faq-answer" *ngIf="f.open">{{ f.answer }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">📦</span>
+      <span class="logo-text">InventoryMS</span>
+      <p class="footer-tagline">Smart inventory management for modern businesses.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <span class="footer-col-title">Product</span>
+        <a href="#features">Features</a>
+        <a href="#plans">Pricing</a>
+        <a href="#stories">Testimonials</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Company</span>
+        <a routerLink="/about">About Us</a>
+        <a routerLink="/privacy">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Account</span>
+        <a routerLink="/auth/login">Login</a>
+        <a routerLink="/auth/signup">Sign Up</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 InventoryMS. All rights reserved.</span>
+    <a routerLink="/privacy">Privacy Policy</a>
+  </div>
+</footer>

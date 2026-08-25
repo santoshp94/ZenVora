@@ -1,0 +1,93 @@
+@use '../variables' as *;
+
+.about-page { background: $dark; min-height: 100vh; color: $text; }
+
+.about-hero {
+  background: linear-gradient(135deg, $dark 0%, $dark-2 60%, $dark-3 100%);
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba($primary, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .section-title { max-width: 700px; }
+  .section-subtitle { max-width: 600px; margin-top: 16px; }
+}
+
+.about-section {
+  padding: 100px 0;
+  background: $dark-2;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-text .section-subtitle { margin-top: 16px; }
+
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.value-card {
+  background: $card-bg;
+  border: 1px solid $card-border;
+  border-radius: $radius;
+  padding: 24px;
+  transition: border-color 0.2s;
+  &:hover { border-color: rgba($primary, 0.4); }
+
+  .value-icon { font-size: 28px; display: block; margin-bottom: 12px; }
+  h3 { font-size: 15px; font-weight: 600; color: $text; margin-bottom: 8px; }
+  p { font-size: 13px; color: $text-muted; line-height: 1.6; }
+}
+
+.about-contact {
+  padding: 100px 0;
+  background: $dark;
+  .section-subtitle { margin-top: 16px; a { color: $accent; text-decoration: none; } }
+}
+
+.footer-mini {
+  background: $dark;
+  border-top: 1px solid $card-border;
+  padding: 24px 0;
+}
+
+.footer-mini-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: $text-muted;
+}
+
+.footer-mini-links {
+  display: flex;
+  gap: 24px;
+  a { color: $text-muted; text-decoration: none; &:hover { color: $text; } }
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 600px) {
+  .about-values { grid-template-columns: 1fr; }
+  .footer-mini-inner { flex-direction: column; gap: 12px; text-align: center; }
+}
