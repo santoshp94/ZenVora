@@ -4,7 +4,7 @@ import { MODULE_ID } from '../../../core/interceptors/gateway.interceptor';
 import { environment } from '../../../../environments/environment';
 
 interface Product {
-  id: number; productName: string; sku: string;
+  id: number; productName: string; sku: string | null;
   quantity: number; unit: string; sellingPrice: number; isActive: boolean;
 }
 

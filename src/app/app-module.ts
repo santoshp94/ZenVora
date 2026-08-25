@@ -15,13 +15,15 @@ import { tenantReducer } from './store/tenant/tenant.store';
 import { AuthEffects } from './store/auth/auth.effects';
 
 import { GatewayInterceptor } from './core/interceptors/gateway.interceptor';
+import { JsonResponseInterceptor } from './core/interceptors/json-response.interceptor';
 import { TokenRefreshInterceptor } from './core/interceptors/token-refresh.interceptor';
 import { TenantConfigService } from './core/config/tenant-config.service';
 import { ThemeService } from './core/services/theme.service';
+import { DpopService } from './core/crypto/dpop.service';
 import { environment } from '../environments/environment';
 
-function initApp(tenantConfig: TenantConfigService, themeService: ThemeService) {
-  return () => tenantConfig.initialize();
+function initApp(tenantConfig: TenantConfigService, themeService: ThemeService, dpop: DpopService) {
+  return () => Promise.all([tenantConfig.initialize(), dpop.init()]);
 }
 
 @NgModule({
@@ -40,10 +42,11 @@ function initApp(tenantConfig: TenantConfigService, themeService: ThemeService) 
     {
       provide: APP_INITIALIZER,
       useFactory: initApp,
-      deps: [TenantConfigService, ThemeService],
+      deps: [TenantConfigService, ThemeService, DpopService],
       multi: true,
     },
     { provide: HTTP_INTERCEPTORS, useClass: GatewayInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: JsonResponseInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: TokenRefreshInterceptor, multi: true },
   ],
   bootstrap: [AppComponent],

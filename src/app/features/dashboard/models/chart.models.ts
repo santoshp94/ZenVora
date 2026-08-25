@@ -5,51 +5,75 @@ export interface IncomeExpenditureMonthDto {
 }
 
 export interface MonthlyProfitLossDto {
-  month: string;
-  profit: number;
-  loss: number;
+  month: number;
+  year: number;
+  label: string;
+  revenue: number;
+  purchaseCost: number;
+  expenditure: number;
+  netProfit: number;
 }
 
 export interface YoyGrowthDto {
-  month: string;
-  currentYear: number;
-  previousYear: number;
+  financialYear: string;
+  totalRevenue: number;
+  totalOrders: number;
+  growthPercent: number;
 }
 
 export interface FastMovingItemDto {
-  itemName: string;
-  totalQuantitySold: number;
-  supplierId?: number;
+  productId: number;
+  productName: string;
+  categoryName: string;
+  supplierId: number;
+  supplierName: string;
+  totalQtySold: number;
+  totalOrders: number;
+  totalRevenue: number;
 }
 
 export interface SlowMovingItemDto {
-  itemName: string;
+  productId: number;
+  productName: string;
+  categoryName: string;
+  currentStock: number;
+  totalQtySold: number;
   daysSinceLastSale: number;
 }
 
 export interface ExpenditureBreakdownDto {
-  category: string;
-  amount: number;
+  expenditureTypeId: number;
+  typeName: string;
+  totalAmount: number;
+  percentage: number;
 }
 
 export interface DailyOrderDto {
-  date: string;
-  orderCount: number;
-  totalValue: number;
+  day: number;
+  month: number;
+  year: number;
+  label: string;
+  totalOrders: number;
+  totalRevenue: number;
 }
 
 export interface TopSupplierDto {
+  supplierId: number;
   supplierName: string;
   totalPurchaseValue: number;
+  totalProducts: number;
 }
 
 export interface PaymentStatusDto {
   status: string;
   count: number;
+  totalAmount: number;
 }
 
 export interface SalaryVsOtherDto {
-  month: string;
-  salary: number;
-  other: number;
+  month: number;
+  year: number;
+  label: string;
+  salaryAmount: number;
+  otherAmount: number;
 }

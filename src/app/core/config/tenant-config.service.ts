@@ -4,27 +4,19 @@ import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { TenantTheme } from '../models/app.models';
 import { environment } from '../../../environments/environment';
 
-export interface TenantKeyConfig {
-  aesKey: string;
-  aesIv: string;
-  hmacSecret: string;
-}
-
 @Injectable({ providedIn: 'root' })
 export class TenantConfigService {
   private _theme$ = new BehaviorSubject<TenantTheme | null>(null);
-  private _keyConfig: TenantKeyConfig | null = null;
 
   readonly theme$ = this._theme$.asObservable();
 
   get theme(): TenantTheme | null { return this._theme$.value; }
-  get keyConfig(): TenantKeyConfig | null { return this._keyConfig; }
   get isOrganisation(): boolean { return this._theme$.value?.appType === 'organisation'; }
 
   constructor(private http: HttpClient) {}
 
   async initialize(): Promise<void> {
-    await Promise.all([this.loadTheme(), this.loadKeyConfig()]);
+    await this.loadTheme();
   }
 
   private async loadTheme(): Promise<void> {
@@ -44,15 +36,4 @@ export class TenantConfigService {
     }
   }
 
-  private async loadKeyConfig(): Promise<void> {
-    try {
-      this._keyConfig = await firstValueFrom(
-        this.http.get<TenantKeyConfig>(
-          `${environment.apiGatewayUrl}/api/config/client-keys/${environment.programId}/${environment.applicationId}`
-        )
-      );
-    } catch {
-      this._keyConfig = null;
-    }
-  }
 }

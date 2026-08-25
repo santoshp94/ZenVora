@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { AuthService } from '../../core/services/auth.service';
+import { AuthTokens } from '../../core/models/app.models';
 import * as AuthActions from './auth.actions';
 
 @Injectable()
@@ -32,13 +33,10 @@ export class AuthEffects {
       switchMap(({ email, password }) =>
         this.authService.login(email, password).pipe(
           map(res => {
-            if (res.contexts?.length > 1) {
+            if (res.requiresContextSelection && res.contexts?.length) {
               return AuthActions.loginMultiContext({ contexts: res.contexts });
             }
-            if (res.otpRequired) {
-              return AuthActions.loginOtpRequired();
-            }
-            return AuthActions.loginSuccess({ tokens: res.tokens, user: res.user });
+            return AuthActions.loginOtpRequired();
           }),
           catchError(err => of(AuthActions.loginFailure({ error: err.error?.message ?? 'Login failed' }))),
         )
@@ -51,7 +49,10 @@ export class AuthEffects {
       ofType(AuthActions.verifyOtp),
       switchMap(({ otp }) =>
         this.authService.verifyOtp(otp).pipe(
-          map(res => AuthActions.loginSuccess({ tokens: res.tokens, user: res.user })),
+          map(res => AuthActions.loginSuccess({
+            tokens: toAuthTokens(res),
+            planExpiryWarning: res.planExpiryWarning,
+          })),
           catchError(err => of(AuthActions.loginFailure({ error: err.error?.message ?? 'OTP verification failed' }))),
         )
       ),
@@ -63,7 +64,10 @@ export class AuthEffects {
       ofType(AuthActions.selectContext),
       switchMap(({ contextId }) =>
         this.authService.selectContext(contextId).pipe(
-          map(res => AuthActions.loginSuccess({ tokens: res.tokens, user: res.user })),
+          map(res => AuthActions.loginSuccess({
+            tokens: toAuthTokens(res),
+            planExpiryWarning: res.planExpiryWarning,
+          })),
           catchError(err => of(AuthActions.loginFailure({ error: err.error?.message ?? 'Context selection failed' }))),
         )
       ),
@@ -97,4 +101,8 @@ export class AuthEffects {
     ),
     { dispatch: false }
   );
+}
+
+function toAuthTokens(res: { accessToken: string; refreshToken: string; expiresAt: string }): AuthTokens {
+  return { accessToken: res.accessToken, refreshToken: res.refreshToken, expiresAt: res.expiresAt };
 }

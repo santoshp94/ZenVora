@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 
 interface Order {
   id: number; orderNumber: string; orderDate: string;
-  finalAmount: number; paymentStatus: string; purchaserName?: string;
+  finalAmount: number; paymentStatus: string; purchaserId: number | null;
 }
 
 @Component({
@@ -28,7 +28,7 @@ interface Order {
         </ng-container>
         <ng-container matColumnDef="purchaserName">
           <th mat-header-cell *matHeaderCellDef>Customer</th>
-          <td mat-cell *matCellDef="let o">{{ o.purchaserName ?? 'Walk-in' }}</td>
+          <td mat-cell *matCellDef="let o">{{ o.purchaserId ?? 'Walk-in' }}</td>
         </ng-container>
         <ng-container matColumnDef="finalAmount">
           <th mat-header-cell *matHeaderCellDef>Amount</th>

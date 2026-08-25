@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { ChartCacheService } from '../../../core/cache/chart-cache.service';
 
 @Injectable({ providedIn: 'root' })
 export class DashboardFilterService {
@@ -11,7 +12,10 @@ export class DashboardFilterService {
     return this._financialYear$.value;
   }
 
+  constructor(private cache: ChartCacheService) {}
+
   setFinancialYear(year: string): void {
+    this.cache.clear();
     this._financialYear$.next(year);
   }
 

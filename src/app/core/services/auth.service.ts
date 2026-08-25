@@ -1,17 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AuthTokens, UserContext, LoginContext } from '../models/app.models';
-import { SKIP_ENCRYPTION } from '../interceptors/gateway.interceptor';
+import { AuthTokens, LoginResponseDto, AuthResponseDto } from '../models/app.models';
 import { environment } from '../../../environments/environment';
-
-interface LoginResponse {
-  otpRequired: boolean;
-  contexts: LoginContext[];
-  tokens: AuthTokens;
-  user: UserContext;
-}
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -22,21 +14,20 @@ export class AuthService {
   getGuestToken(): Observable<string> {
     return this.http.post<{ token: string }>(
       `${this.base}/common/guest-token`,
-      { programId: environment.programId, applicationId: environment.applicationId },
-      { context: new HttpContext().set(SKIP_ENCRYPTION, true) }
+      { programId: environment.programId, applicationId: environment.applicationId }
     ).pipe(map(r => r.token));
   }
 
-  login(email: string, password: string): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.base}/member/login`, { email, password });
+  login(email: string, password: string): Observable<LoginResponseDto> {
+    return this.http.post<LoginResponseDto>(`${this.base}/member/login`, { email, password });
   }
 
-  verifyOtp(otp: string): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.base}/member/login/verify-otp`, { otp });
+  verifyOtp(otp: string): Observable<AuthResponseDto> {
+    return this.http.post<AuthResponseDto>(`${this.base}/member/login/verify-otp`, { otp });
   }
 
-  selectContext(contextId: number): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.base}/member/login/select-context`, { contextId });
+  selectContext(contextId: number): Observable<AuthResponseDto> {
+    return this.http.post<AuthResponseDto>(`${this.base}/member/login/select-context`, { contextId });
   }
 
   refreshToken(): Observable<AuthTokens> {
