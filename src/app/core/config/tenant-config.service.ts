@@ -7,6 +7,7 @@ import { environment } from '../../../environments/environment';
 @Injectable({ providedIn: 'root' })
 export class TenantConfigService {
   private _theme$ = new BehaviorSubject<TenantTheme | null>(null);
+  private _loaded = false;
 
   readonly theme$ = this._theme$.asObservable();
 
@@ -16,10 +17,11 @@ export class TenantConfigService {
   constructor(private http: HttpClient) {}
 
   async initialize(): Promise<void> {
-    await this.loadTheme();
+    // No API call on init — theme loads lazily when authenticated shell needs it
   }
 
-  private async loadTheme(): Promise<void> {
+  async loadTheme(): Promise<void> {
+    if (this._loaded) { return; }
     try {
       const theme = await firstValueFrom(
         this.http.get<TenantTheme>(
@@ -28,12 +30,8 @@ export class TenantConfigService {
       );
       this._theme$.next(theme);
     } catch {
-      // Fallback to individual theme
-      this._theme$.next({
-        programId: environment.programId,
-        appType: 'individual',
-      });
+      this._theme$.next({ programId: environment.programId, appType: 'individual' });
     }
+    this._loaded = true;
   }
-
 }

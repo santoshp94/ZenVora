@@ -5,6 +5,7 @@ import { selectUser, selectPlanExpiryWarning } from '../../../store/auth/auth.se
 import { selectTheme, selectIsOrganisation } from '../../../store/tenant/tenant.store';
 import { logout } from '../../../store/auth/auth.actions';
 import { UserContext, TenantTheme } from '../../../core/models/app.models';
+import { TenantConfigService } from '../../../core/config/tenant-config.service';
 
 interface NavItem { label: string; route: string; icon: string; requiredRole?: string; }
 
@@ -32,9 +33,10 @@ export class ShellLayoutComponent implements OnInit {
   planWarning$!: Observable<boolean>;
   navItems: NavItem[] = [];
 
-  constructor(private store: Store) {}
+  constructor(private store: Store, private tenantConfig: TenantConfigService) {}
 
   ngOnInit(): void {
+    this.tenantConfig.loadTheme();
     this.user$ = this.store.select(selectUser);
     this.theme$ = this.store.select(selectTheme);
     this.isOrg$ = this.store.select(selectIsOrganisation);
