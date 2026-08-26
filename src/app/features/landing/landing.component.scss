@@ -60,20 +60,20 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 .btn-outline {
   display: inline-block;
   padding: 10px 24px;
-  border: 1.5px solid rgba(255,255,255,0.25);
+  border: 1.5px solid $card-border;
   color: $text;
   border-radius: 50px;
   font-weight: 500;
   font-size: 15px;
   text-decoration: none;
   transition: border-color 0.2s, background 0.2s;
-  &:hover { border-color: $primary; background: rgba($primary, 0.1); }
+  &:hover { border-color: $primary; background: rgba($primary, 0.08); }
 }
 
 .btn-ghost {
   display: inline-block;
   padding: 12px 28px;
-  border: 1.5px solid rgba(255,255,255,0.2);
+  border: 1.5px solid rgba($primary, 0.25);
   color: $text;
   border-radius: 50px;
   font-weight: 600;
@@ -90,9 +90,11 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba($dark, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid $card-border;
+  box-shadow: 0 2px 16px rgba(91, 141, 238, 0.08);
+  position: relative;
 }
 
 .header-inner {
@@ -110,6 +112,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
   align-items: center;
   gap: 10px;
   text-decoration: none;
+  margin-right: auto;
   .logo-icon { font-size: 24px; }
   .logo-text { font-size: 20px; font-weight: 700; color: $text; }
 }
@@ -117,7 +120,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 .header-nav {
   display: flex;
   gap: 32px;
-  flex: 1;
+  align-items: center;
   a {
     color: $text-muted;
     text-decoration: none;
@@ -134,6 +137,71 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
   align-items: center;
 }
 
+.mobile-actions { display: none; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 8px;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $text;
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  &.active {
+    span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .desktop-actions { display: none; }
+
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 24px 24px;
+    gap: 16px;
+    border-bottom: 1px solid $card-border;
+    box-shadow: 0 8px 24px rgba(91, 141, 238, 0.1);
+    z-index: 99;
+
+    &.open { display: flex; }
+
+    a { font-size: 16px; width: 100%; padding: 4px 0; }
+  }
+
+  .mobile-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 8px;
+    width: 100%;
+
+    a { width: auto; padding-left: 20px; padding-right: 20px; text-align: center; }
+  }
+}
+
 // ── Hero ───────────────────────────────────────────────────
 .hero {
   background: linear-gradient(135deg, $dark 0%, $dark-2 50%, $dark-3 100%);
@@ -148,7 +216,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
     right: -200px;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba($primary, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba($primary, 0.12) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -159,7 +227,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
     left: -100px;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba($accent, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba($accent, 0.08) 0%, transparent 70%);
     pointer-events: none;
   }
 }
@@ -235,17 +303,25 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 
 .mock-card {
   position: absolute;
-  background: rgba(255,255,255,0.06);
+  background: #ffffff;
   border: 1px solid $card-border;
   border-radius: $radius;
   padding: 20px 24px;
   backdrop-filter: blur(10px);
   min-width: 240px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 32px rgba(91, 141, 238, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, z-index 0s;
+  cursor: default;
 
-  &.card-1 { top: 0; right: 0; z-index: 3; }
-  &.card-2 { top: 110px; right: 60px; z-index: 2; }
-  &.card-3 { top: 220px; right: 20px; z-index: 1; }
+  &.card-1 { top: 0; right: 0; z-index: 2; }
+  &.card-2 { top: 110px; right: 60px; z-index: 3; }
+  &.card-3 { top: 220px; right: 20px; z-index: 2; }
+
+  &:hover {
+    transform: scale(1.07) translateY(-6px);
+    box-shadow: 0 20px 48px rgba(91, 141, 238, 0.22);
+    z-index: 10;
+  }
 }
 
 .mock-card-header { font-size: 13px; color: $text-muted; margin-bottom: 8px; }
@@ -258,7 +334,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 
 // ── Features ───────────────────────────────────────────────
 .features {
-  background: $dark-2;
+  background: #ffffff;
   padding: 100px 0;
   text-align: center;
 
@@ -292,7 +368,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 
 // ── Stories ────────────────────────────────────────────────
 .stories {
-  background: linear-gradient(135deg, $dark-3, $dark-2);
+  background: linear-gradient(135deg, $dark-2, $dark-3);
   padding: 100px 0;
 }
 
@@ -363,7 +439,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 
 // ── Plans ──────────────────────────────────────────────────
 .plans {
-  background: $dark;
+  background: #ffffff;
   padding: 100px 0;
   text-align: center;
 
@@ -439,7 +515,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  border: 1.5px solid rgba(255,255,255,0.2);
+  border: 1.5px solid $card-border;
   color: $text;
   transition: all 0.2s;
 
@@ -455,7 +531,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 
 // ── FAQ ────────────────────────────────────────────────────
 .faq {
-  background: $dark-2;
+  background: $dark-3;
   padding: 100px 0;
 }
 
@@ -499,7 +575,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; }
 
 // ── Footer ─────────────────────────────────────────────────
 .footer {
-  background: $dark;
+  background: $dark-2;
   border-top: 1px solid $card-border;
   padding: 60px 0 0;
 }

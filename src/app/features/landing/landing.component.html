@@ -5,16 +5,23 @@
       <span class="logo-icon">📦</span>
       <span class="logo-text">InventoryMS</span>
     </div>
-    <nav class="header-nav">
-      <a href="#features">Features</a>
-      <a href="#plans">Plans</a>
-      <a href="#stories">Stories</a>
-      <a routerLink="/about">About</a>
+    <nav class="header-nav" [class.open]="menuOpen">
+      <a href="#features" (click)="menuOpen=false">Features</a>
+      <a href="#plans" (click)="menuOpen=false">Plans</a>
+      <a href="#stories" (click)="menuOpen=false">Stories</a>
+      <a routerLink="/about" (click)="menuOpen=false">About</a>
+      <div class="header-actions mobile-actions">
+        <a routerLink="/auth/login" class="btn-outline" (click)="menuOpen=false">Login</a>
+        <a routerLink="/auth/signup" class="btn-primary" (click)="menuOpen=false">Sign Up</a>
+      </div>
     </nav>
-    <div class="header-actions">
+    <div class="header-actions desktop-actions">
       <a routerLink="/auth/login" class="btn-outline">Login</a>
       <a routerLink="/auth/signup" class="btn-primary">Sign Up</a>
     </div>
+    <button class="hamburger" (click)="menuOpen=!menuOpen" [class.active]="menuOpen">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 

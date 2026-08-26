@@ -57,6 +57,11 @@
             "styles": [
               "src/styles.scss"
             ],
+            "stylePreprocessorOptions": {
+              "sass": {
+                "silenceDeprecations": ["color-functions", "slash-div", "import", "global-builtin"]
+              }
+            },
             "externalDependencies": [
               "assets/fonts/*",
               "assets/images/*"

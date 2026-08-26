@@ -1,6 +1,7 @@
 /**  =====================
       Authentication css start
 ==========================  **/
+$auth-content-width: 450px;
 .auth-wrapper {
     position: relative;
     display: flex;
@@ -9,11 +10,20 @@
     overflow: hidden;
     min-width: 100%;
     min-height: 100vh;
-    background: $primary-color;
-    background-image: url("assets/images/auth/img-auth-big.jpg");
+    background: #f0f4f8;
+    background-image: url("assets/images/auth/img-auth-big-1.png");
     background-size: cover;
     background-attachment: fixed;
     background-position: center;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(2px);
+        z-index: 1;
+    }
     @media (min-width: 1200px) {
         .container {
             max-width: 1140px;
@@ -58,18 +68,37 @@
 
     a,
     p > a {
-        color: $theme-heading-color;
+        color: #4a90d9;
         font-weight: 600;
     }
 
     .input-group {
         background: transparent;
+
+        .form-control {
+            background: #f7f9fc;
+            border: 1px solid #dce3ed;
+            color: #4a5568;
+
+            &::placeholder {
+                color: #a0aec0;
+            }
+
+            &:focus {
+                background: #fff;
+                border-color: #90bef5;
+                box-shadow: 0 0 0 3px rgba(144, 190, 245, 0.2);
+            }
+        }
     }
 
     .card {
         margin-bottom: 0;
         padding: 8px;
-        border-radius: 8px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(220, 227, 237, 0.6);
+        box-shadow: 0 8px 32px rgba(100, 130, 180, 0.12);
 
         .card-body {
             padding: 20px 25px 20px 40px;
@@ -81,6 +110,7 @@
 
     > div {
         z-index: 5;
+        position: relative;
     }
 
     .auth-content {
@@ -89,7 +119,7 @@
         z-index: 5;
 
         &:not(.container) {
-            width: 400px;
+            width: $auth-content-width;
 
             .card-body {
                 padding: 40px 35px;
@@ -187,7 +217,7 @@
 }
 /* image varient start */
 .aut-bg-img {
-    background-image: url("assets/images/auth/img-auth-big.jpg");
+    background-image: url("assets/images/auth/img-auth-big-1.png");
     background-size: cover;
     background-attachment: fixed;
     background-position: center;

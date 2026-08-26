@@ -37,6 +37,7 @@ interface Faq {
   standalone: false,
 })
 export class LandingComponent {
+  menuOpen = false;
   features: Feature[] = [
     { icon: '📦', title: 'Inventory Management', description: 'Track stock levels, categories, suppliers and purchase history in real time.' },
     { icon: '🧾', title: 'Order Processing', description: 'Manage customer and supplier orders with payment tracking and reminders.' },
