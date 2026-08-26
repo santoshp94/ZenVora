@@ -1,20 +1,30 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatListModule } from '@angular/material/list';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { ShellLayoutComponent } from './components/layout/shell-layout.component';
+
+import { AdminLayoutComponent } from './layout/admin/admin-layout.component';
+import { NavigationComponent } from './layout/admin/navigation/navigation.component';
+import { NavContentComponent } from './layout/admin/navigation/nav-content.component';
+import { NavGroupComponent } from './layout/admin/navigation/nav-group.component';
+import { NavCollapseComponent } from './layout/admin/navigation/nav-collapse.component';
+import { NavItemComponent } from './layout/admin/navigation/nav-item.component';
+import { NavBarComponent } from './layout/admin/nav-bar/nav-bar.component';
+import { NavRightComponent } from './layout/admin/nav-bar/nav-right.component';
+import { BreadcrumbComponent } from './layout/admin/breadcrumb.component';
 
 @NgModule({
-  declarations: [ShellLayoutComponent],
-  imports: [
-    CommonModule, RouterModule,
-    MatSidenavModule, MatToolbarModule,
-    MatListModule, MatIconModule, MatButtonModule,
+  declarations: [
+    AdminLayoutComponent,
+    NavigationComponent,
+    NavContentComponent,
+    NavGroupComponent,
+    NavCollapseComponent,
+    NavItemComponent,
+    NavBarComponent,
+    NavRightComponent,
+    BreadcrumbComponent,
   ],
-  exports: [ShellLayoutComponent],
+  imports: [CommonModule, RouterModule],
+  exports: [AdminLayoutComponent],
 })
 export class SharedModule {}

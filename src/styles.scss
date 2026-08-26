@@ -1,67 +1,58 @@
-@use '@angular/material' as mat;
+// =========================================================
+// Flat Able Theme — master stylesheet
+// Per-org primary colour override via CSS custom property:
+//   AppConfig.applyOrgTheme({ primaryColor: '#e74c3c' })
+//   sets --pcoded-primary which overrides $primary-color below.
+// =========================================================
 
-:root {
-  --primary-colour: #1976d2;
-  --sidenav-width: 240px;
-}
+// Theme Font (Open Sans)
+@import "scss/themes/font/theme-font";
 
-html {
-  @include mat.theme((
-    color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
-}
+// Bootstrap functions (required before variables)
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+// Theme variable overrides
+@import "scss/settings/custom-variables";
+@import "scss/settings/theme-variables";
 
-body {
-  font-family: 'Roboto', sans-serif;
-  background: #f5f5f5;
-}
+// ng-bootstrap module styles — removed (owl carousel not installed)
+// @import "scss/ng-module/ng-module";
 
-// Layout
-.sidenav-container { height: 100vh; }
+// Bootstrap core
+@import "bootstrap/scss/bootstrap";
 
-.sidenav {
-  width: var(--sidenav-width);
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border-right: 1px solid #e0e0e0;
-}
+// Icon fonts
+@import "scss/themes/font/datta-icon";
+@import "scss/themes/font/feather";
+@import "scss/themes/font/fontawesome";
 
-.sidenav-header {
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid #e0e0e0;
-}
+// Bootstrap component overrides
+@import "scss/themes/bootstrap-overlay/card";
+@import "scss/themes/bootstrap-overlay/button";
+@import "scss/themes/bootstrap-overlay/radiobox-checkbox";
+@import "scss/themes/bootstrap-overlay/switches";
+@import "scss/themes/bootstrap-overlay/badge";
 
-.sidenav-logo { height: 36px; width: auto; }
-.sidenav-title { font-size: 16px; font-weight: 600; color: var(--primary-colour); }
+// Base theme styles
+@import "scss/themes/general";
+@import "scss/themes/generic";
+@import "scss/themes/plugin/animate";
 
-.sidenav-footer {
-  margin-top: auto;
-  padding: 12px 16px;
-  border-top: 1px solid #e0e0e0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+// Layout (sidebar + header)
+@import "scss/themes/layouts/menu-lite";
+@import "scss/themes/layouts/menu-ng";
 
-.user-name { font-weight: 500; font-size: 14px; flex: 1; }
-.user-role { font-size: 12px; color: #757575; }
+// Pages
+@import "scss/themes/pages/authentication";
+@import "scss/themes/pages/pages";
 
-.active-link { background: rgba(25, 118, 210, 0.08) !important; color: var(--primary-colour) !important; }
+// Custom overrides (add per-org overrides here or via AppConfig.applyOrgTheme)
+@import "scss/themes/custom";
 
-.main-content { padding: 24px; overflow-y: auto; }
-
-// Plan expiry banner
+// =========================================================
+// App-specific additions
+// =========================================================
 .plan-expiry-banner {
   background: #fff3e0;
   border: 1px solid #ffb74d;
@@ -69,16 +60,7 @@ body {
   padding: 10px 16px;
   margin-bottom: 16px;
   font-size: 14px;
-  a { color: var(--primary-colour); font-weight: 500; }
-}
-
-// Page header
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  h2 { font-size: 22px; font-weight: 600; }
+  a { color: $primary-color; font-weight: 500; }
 }
 
 // Auth pages
@@ -87,7 +69,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f5f5f5;
+  background: $theme-background;
 }
 
 .login-card {
@@ -96,11 +78,8 @@ body {
   padding: 8px 16px 24px;
 }
 
-.org-logo { height: 48px; width: auto; margin-bottom: 8px; }
-
 .full-width { width: 100%; margin-bottom: 12px; }
-
-.forgot-link { display: block; text-align: right; font-size: 13px; margin-bottom: 16px; color: var(--primary-colour); }
+.forgot-link { display: block; text-align: right; font-size: 13px; margin-bottom: 16px; color: $primary-color; }
 .signup-link { text-align: center; margin-top: 16px; font-size: 13px; }
 .otp-hint, .context-hint { font-size: 14px; color: #616161; margin-bottom: 16px; }
 
@@ -114,23 +93,22 @@ body {
   color: #c62828;
 }
 
-// Context selection
 .context-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid $theme-border;
   border-radius: 6px;
   margin-bottom: 8px;
   cursor: pointer;
   transition: background 0.15s;
-  &:hover { background: rgba(25, 118, 210, 0.06); }
+  &:hover { background: rgba($primary-color, 0.06); }
 }
 .context-name { font-weight: 500; }
 .context-role { font-size: 12px; color: #757575; }
 
-// Summary grid
+// Summary grid (dashboard)
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -141,10 +119,6 @@ body {
 .summary-card {
   padding: 20px;
   text-align: center;
-  mat-icon { font-size: 32px; height: 32px; width: 32px; }
   .summary-value { font-size: 28px; font-weight: 700; margin: 8px 0 4px; }
   .summary-label { font-size: 13px; color: #757575; }
 }
-
-// Tables
-table.mat-mdc-table { background: #fff; width: 100%; }

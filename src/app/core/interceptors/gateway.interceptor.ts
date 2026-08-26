@@ -21,6 +21,10 @@ export class GatewayInterceptor implements HttpInterceptor {
       return next.handle(req);
     }
 
+    if (!this.dpop.isReady) {
+      return next.handle(req);
+    }
+
     return this.store.select(selectAccessToken).pipe(
       take(1),
       switchMap(token =>

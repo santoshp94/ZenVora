@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { TenantTheme } from '../models/app.models';
 import { environment } from '../../../environments/environment';
+import { AppConfig } from '../../app-config';
 
 @Injectable({ providedIn: 'root' })
 export class TenantConfigService {
@@ -29,6 +30,12 @@ export class TenantConfigService {
         )
       );
       this._theme$.next(theme);
+      // Apply org-level theme overrides to the Flat Able shell
+      AppConfig.applyOrgTheme({
+        primaryColor: theme.primaryColour,
+        logoUrl: theme.logoUrl,
+        appName: theme.organisationName,
+      });
     } catch {
       this._theme$.next({ programId: environment.programId, appType: 'individual' });
     }

@@ -4,6 +4,9 @@ import { Injectable } from '@angular/core';
 export class DpopService {
   private privateKey!: CryptoKey;
   private publicKeyJwk!: JsonWebKey;
+  private _ready = false;
+
+  get isReady(): boolean { return this._ready; }
 
   async init(): Promise<void> {
     const keyPair = await crypto.subtle.generateKey(
@@ -13,6 +16,7 @@ export class DpopService {
     );
     this.privateKey = keyPair.privateKey;
     this.publicKeyJwk = await crypto.subtle.exportKey('jwk', keyPair.publicKey);
+    this._ready = true;
   }
 
   async createProof(method: string, url: string): Promise<string> {

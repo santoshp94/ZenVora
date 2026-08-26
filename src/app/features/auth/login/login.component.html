@@ -1,9 +1,8 @@
-<div class="login-wrapper" *ngIf="theme$ | async as theme">
+<div class="login-wrapper">
   <mat-card class="login-card">
     <mat-card-header>
-      <img *ngIf="theme.logoUrl" [src]="theme.logoUrl" class="org-logo" alt="logo" />
-      <mat-card-title>{{ theme.organisationName ?? 'InventoryMS' }}</mat-card-title>
-      <mat-card-subtitle>{{ theme.bannerText ?? 'Sign in to your account' }}</mat-card-subtitle>
+      <mat-card-title>InventoryMS</mat-card-title>
+      <mat-card-subtitle>Sign in to your account</mat-card-subtitle>
     </mat-card-header>
 
     <mat-card-content>

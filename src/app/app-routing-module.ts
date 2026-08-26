@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './core/guards/auth.guard';
-import { ShellLayoutComponent } from './shared/components/layout/shell-layout.component';
+import { AdminLayoutComponent } from './shared/layout/admin/admin-layout.component';
 
 const routes: Routes = [
   {
@@ -14,7 +14,7 @@ const routes: Routes = [
   },
   {
     path: 'app',
-    component: ShellLayoutComponent,
+    component: AdminLayoutComponent,
     canActivate: [AuthGuard],
     children: [
       { path: 'dashboard',   loadChildren: () => import('./features/dashboard/dashboard.module').then(m => m.DashboardModule) },
